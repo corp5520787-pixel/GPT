@@ -1,0 +1,189 @@
+:root {
+  --bg: #060407;
+  --bg-plum: #140d1a;
+  --text: #f5f1ee;
+  --muted: #d6cdd7;
+  --accent: #9f8aac;
+  --line: rgba(219, 205, 226, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(110% 120% at 80% 10%, #2a1832 0%, var(--bg) 45%, #020103 100%);
+}
+
+.app { position: relative; }
+
+.video-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  z-index: 1;
+  background: #000;
+}
+
+.campaign-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.06) contrast(1.06);
+}
+
+.ambient-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 70% at 80% 20%, rgba(137, 92, 163, 0.22), transparent 65%);
+  pointer-events: none;
+}
+
+.story-rail {
+  margin-top: -100vh;
+  position: relative;
+  z-index: 2;
+}
+
+.chapter {
+  min-height: 100vh;
+  display: grid;
+  align-items: end;
+  padding: 8vh clamp(1.25rem, 4vw, 6rem);
+}
+
+.chapter--right { justify-items: end; }
+
+.chapter__content {
+  width: min(620px, 92vw);
+  backdrop-filter: blur(1.5px);
+  background: linear-gradient(130deg, rgba(8, 7, 11, 0.52), rgba(21, 12, 25, 0.2));
+  border: 1px solid rgba(181, 155, 192, 0.22);
+  padding: clamp(1.2rem, 2.2vw, 2.5rem);
+  border-radius: 0.35rem;
+}
+
+.hero { align-items: end; }
+.hero .chapter__content { margin-bottom: 3vh; }
+
+.chapter__subheading {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.11em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.chapter__heading {
+  margin: 0.4rem 0 0.75rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5.5vw, 5.3rem);
+  line-height: 0.98;
+  font-weight: 600;
+}
+
+.chapter__body {
+  margin: 0;
+  max-width: 58ch;
+  color: #e8dfe9;
+  line-height: 1.62;
+}
+
+.chapter__actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.luxury-btn {
+  background: rgba(20, 14, 25, 0.5);
+  color: #f3ecf8;
+  border: 1px solid var(--line);
+  padding: 0.7rem 1.05rem;
+  font: 500 0.76rem/1 Inter, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform .3s ease, border-color .3s ease, background-color .3s ease;
+}
+.luxury-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(250, 241, 255, 0.8);
+  background: rgba(43, 25, 54, 0.52);
+}
+
+.notes-grid {
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.notes-grid article {
+  border-left: 1px solid rgba(220, 203, 229, 0.4);
+  padding-left: 0.75rem;
+}
+.notes-grid h3 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+}
+.notes-grid p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.artifact-frame {
+  margin-top: 1.6rem;
+  border: 1px solid rgba(207, 186, 221, 0.35);
+  padding: 1rem;
+  background: rgba(7, 5, 9, 0.58);
+}
+
+.artifact-bottle {
+  width: min(380px, 72vw);
+  height: 320px;
+  margin-inline: auto;
+  border-radius: 1.8rem 1.8rem 0.85rem 0.85rem;
+  border: 1px solid rgba(239, 229, 245, 0.6);
+  background:
+    linear-gradient(170deg, rgba(255,255,255,0.58), rgba(198,173,209,0.05) 28%, rgba(15,7,18,0.75)),
+    radial-gradient(40% 25% at 50% 18%, rgba(255,255,255,0.82), transparent 70%),
+    linear-gradient(140deg, #2e1a34, #140f1d 65%, #0a070e);
+  box-shadow: inset 0 0 65px rgba(255, 248, 252, 0.12), 0 14px 50px rgba(0,0,0,0.44);
+}
+
+.artifact-label {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: #d5c6de;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  animation: reveal .95s ease forwards;
+  animation-timeline: view();
+  animation-range: entry 15% cover 35%;
+}
+
+@keyframes reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 920px) {
+  .notes-grid { grid-template-columns: 1fr; }
+  .chapter { min-height: 86vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; animation: none; }
+  .luxury-btn { transition: none; }
+}
